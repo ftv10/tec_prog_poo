@@ -4,7 +4,11 @@ public class Estudiante {
     private String nombre;
     private double nota;
 
-// Constructor
+
+    // Variable STATIC: compartida por todos los objetos
+    private static int totalEstudiantes = 0;
+
+    // Constructor
     public Estudiante(){
 
     }
@@ -13,6 +17,7 @@ public class Estudiante {
         setCodigo(_codigo);
         setNombre(_nombre);
         setNota(_nota);
+        totalEstudiantes++;
     }
     // getter an setter
     public String getNombre() {
@@ -33,6 +38,10 @@ public class Estudiante {
     public void setNota(double nota) {
         this.nota = nota;
     }
+    // Método static
+    public static int getTotalEstudiantes() { return totalEstudiantes; }
+
+    //Metodos
     public void mostrarInfo() {
         System.out.println("Estudiante: " + nombre + " | Nota: " + nota);
     }
